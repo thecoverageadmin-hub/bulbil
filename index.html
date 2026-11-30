@@ -55,6 +55,7 @@ button.pri{background:var(--red);color:#fff;border-color:var(--red)}
 .msg{min-height:24px;color:var(--mute);font-size:14px;margin:8px 2px;text-align:center}
 .toast{position:fixed;left:50%;top:84px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
 .toast.show{opacity:1}
+.toast{white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
 /* Kelime */
 .grid{--n:5;display:grid;grid-template-rows:repeat(6,1fr);gap:6px;width:min(calc(var(--n) * 66px),100%,max(200px,calc((100vh - 470px) * var(--n) / 6)));width:min(calc(var(--n) * 66px),100%,max(200px,calc((100svh - 470px) * var(--n) / 6)));margin:6px auto 0}
 .grow{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:6px}
@@ -96,6 +97,9 @@ button.pri{background:var(--red);color:#fff;border-color:var(--red)}
 .bd.on i{background:var(--mid);color:#fff}.bd b{display:block;font-size:14px;line-height:1.2}.bd small{color:var(--mute);font-size:12px;line-height:1.25;display:block}
 .bd:not(.on){opacity:.6}
 .toast.badge{background:var(--mid);color:#111}
+#trOv textarea{width:100%;font:13px/1.4 ui-monospace,Menlo,Consolas,monospace;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--bg);color:var(--ink);resize:vertical;margin-bottom:8px;overflow-wrap:anywhere}
+#trOv textarea:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.trmsg{min-height:20px;font-size:14px;font-weight:600;margin:0 0 6px}.trmsg.err{color:var(--red)}.trmsg.ok{color:var(--good)}
 .mute{color:var(--mute);font-size:14px;text-align:center}
 .stars{color:var(--mid);font-size:22px;letter-spacing:2px;white-space:nowrap}
 .grow.shake{animation:shake .4s}
@@ -239,6 +243,20 @@ button.pri{background:var(--red);color:#fff;border-color:var(--red)}
   <p id="bdSum" class="mute" style="text-align:left"></p>
   <div class="badges" id="bdList"></div>
   <div class="acts" style="margin-top:14px"><button class="pri" id="bdClose">Kapat</button></div>
+  <button class="bdlink" id="bdTr">İlerlemeni başka cihaza taşı</button>
+</div></div>
+
+<div class="ov" id="trOv"><div class="dlg">
+  <h2>İlerlemeni taşı</h2>
+  <p class="mute" style="text-align:left">Seviyelerin, yıldızların, rozetlerin ve serin başka bir telefona ya da bilgisayara geçsin.</p>
+  <h3>1. Bu cihazdaki kodunu al</h3>
+  <textarea id="trOut" readonly rows="3" aria-label="İlerleme kodun"></textarea>
+  <div class="acts"><button class="pri" id="trCopy">Kodu kopyala</button><button id="trShare">Kendine gönder</button></div>
+  <h3>2. Diğer cihazda kodu yapıştır</h3>
+  <textarea id="trIn" rows="3" placeholder="BULBIL1. ile başlayan kodu buraya yapıştır" aria-label="İlerleme kodu girişi"></textarea>
+  <p id="trMsg" class="trmsg"></p>
+  <div class="acts"><button id="trLoad">Kodu yükle</button><button id="trYes" class="pri" hidden>Evet, yükle</button></div>
+  <div class="acts" style="margin-top:14px"><button id="trClose">Kapat</button></div>
 </div></div>
 
 <div class="ov" id="helpOv"><div class="dlg">
@@ -255,6 +273,7 @@ button.pri{background:var(--red);color:#fff;border-color:var(--red)}
   <h3>İlbil</h3>
   <p>Gizli ili bul. Her tahminde gizli ile olan uzaklığı, gizli ilin yönünü (ok) ve yakınlık yüzdesini görürsün. 2 yanlıştan sonra bölge, 4 yanlıştan sonra plaka ipucu açılır.</p>
   <div class="acts" style="margin-top:14px"><button class="pri" id="closeHelp">Başla</button></div>
+  <button class="bdlink" id="helpTr">İlerlemeni başka cihaza taşı</button>
 </div></div>
 
 <script>
@@ -442,7 +461,7 @@ function lvMap(){
   lvNow=0;$("lvplay").hidden=true;$("lvmap").hidden=false;
   const P=lvAll(),p=P[lvLen].s,open=lvOpen(lvLen),tot=Object.values(p).reduce((a,b)=>a+b,0),done=Object.keys(p).length;
   let h=`<div class="seg" role="tablist">${TRACKS.map(n=>{const d=Object.keys(P[n].s).length;return`<button role="tab" data-tr="${n}" class="${n===lvLen?"on":""}" aria-selected="${n===lvLen}">${n} harf<small>${d}/${LVN}</small></button>`}).join("")}</div>`;
-  h+=`<button class="bdlink" id="lvBadges" style="margin:0 0 12px">Rozetlerim · ${Object.keys(bdGot()).length}/${BADGES.length}</button>`;
+  h+=`<div class="acts" style="margin:0 0 12px"><button class="bdlink" id="lvBadges" style="margin:0">Rozetlerim · ${Object.keys(bdGot()).length}/${BADGES.length}</button><button class="bdlink" id="lvTr" style="margin:0">Başka cihaza taşı</button></div>`;
   h+=`<div class="lvsum"><div><b>${done}</b>/${LVN} seviye</div><div><b>${tot}</b>/${LVN*3} yıldız</div></div><div class="bar"><i style="width:${done/LVN*100}%"></i></div><div class="lvgrid">`;
   for(let i=1;i<=LVN;i++){const s=p[i]||0,cls=s?"ok":i===open?"now":i>open?"lock":"";
     h+=`<button class="lv ${cls}" data-lv="${i}" ${i>open?"disabled":""} aria-label="Seviye ${i}${s?`, ${s} yıldız`:""}">${i}<span>${s?starStr(s):i===open?"Oyna":""}</span></button>`}
@@ -463,7 +482,7 @@ $("lvmap").addEventListener("click",e=>{const t=e.target.closest("[data-tr]");if
   const b=e.target.closest("button.lv");if(b&&!b.disabled)lvPlay(+b.dataset.lv)});
 $("lvBack").addEventListener("click",lvMap);
 function lvResume(){const c=store.get("bulbil-cur");if(!c)return false;lvLen=c.n;store.set("bulbil-track",lvLen);lvPlay(c.i);return true}
-$("lvmap").addEventListener("click",e=>{if(e.target.closest("#lvResume"))lvResume();if(e.target.closest("#lvBadges"))showBadges()});
+$("lvmap").addEventListener("click",e=>{if(e.target.closest("#lvResume"))lvResume();if(e.target.closest("#lvBadges"))showBadges();if(e.target.closest("#lvTr"))showTransfer()});
 $("lvNext").addEventListener("click",()=>{$("lvOv").classList.remove("show");const win=S.g.includes(S.ans);
   if(!win)lvPlay(lvNow);else if(lvNow+1<=LVN)lvPlay(lvNow+1);else lvMap()});
 $("lvMapBtn").addEventListener("click",()=>{$("lvOv").classList.remove("show");lvMap()});
@@ -579,6 +598,35 @@ if(cur==="s")lvResume();
 ["gesturestart","gesturechange","gestureend"].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
 document.addEventListener("touchmove",e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
 {let last=0;document.addEventListener("touchend",e=>{const now=Date.now();if(now-last<350&&!e.target.closest("input,textarea,button,a,select,label"))e.preventDefault();last=now},{passive:false})}
+
+/* ================= İLERLEME KODU ================= */
+const TR_KEYS=k=>/^(bulbil-|ilbil-)/.test(k)&&k!=="bulbil-inst-x";
+function progressCode(){const o={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(TR_KEYS(k))o[k]=localStorage.getItem(k)}
+  const bytes=new TextEncoder().encode(JSON.stringify(o));let bin="";bytes.forEach(b=>bin+=String.fromCharCode(b));return "BULBIL1."+btoa(bin)}
+function readCode(c){c=(c||"").replace(/\s+/g,"");if(!c.startsWith("BULBIL1."))throw 0;
+  const bin=atob(c.slice(8)),bytes=Uint8Array.from(bin,ch=>ch.charCodeAt(0));const o=JSON.parse(new TextDecoder().decode(bytes));
+  if(typeof o!=="object"||!o)throw 0;return o}
+let trPending=null;
+function trMsg(t,cls){const e=$("trMsg");e.textContent=t;e.className="trmsg"+(cls?" "+cls:"")}
+function showTransfer(){
+  let code="";try{code=progressCode()}catch(e){code="Bu tarayıcıda ilerleme kaydı okunamadı."}
+  $("trOut").value=code;$("trIn").value="";trPending=null;$("trYes").hidden=true;$("trLoad").hidden=false;trMsg("");
+  document.querySelectorAll(".ov.show").forEach(o=>o.classList.remove("show"));$("trOv").classList.add("show");
+}
+$("trCopy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("trOut").value);flash($("trCopy"),"Kopyalandı!")}catch(e){$("trOut").select();flash($("trCopy"),"Seçildi, kopyala")}});
+$("trShare").addEventListener("click",async()=>{const t="Bulbil ilerleme kodum (diğer cihazda Bulbil → İlerlemeni taşı → yapıştır):\n"+$("trOut").value;
+  if(navigator.share){try{await navigator.share({text:t});return}catch(e){if(e&&e.name==="AbortError")return}}
+  try{await navigator.clipboard.writeText(t);flash($("trShare"),"Kopyalandı!")}catch(e){flash($("trShare"),"Gönderilemedi")}});
+$("trLoad").addEventListener("click",()=>{
+  try{trPending=readCode($("trIn").value)}catch(e){trPending=null;trMsg("Kod geçersiz. Tamamını, BULBIL1. kısmıyla birlikte yapıştırdığından emin ol.","err");return}
+  const n=Object.keys(trPending).length;if(!n){trMsg("Bu kodda kayıtlı ilerleme yok.","err");return}
+  trMsg("Bu cihazdaki ilerleme silinecek ve yerine koddaki ilerleme gelecek. Emin misin?","");$("trYes").hidden=false;$("trLoad").hidden=true});
+$("trYes").addEventListener("click",()=>{if(!trPending)return;
+  try{const old=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(TR_KEYS(k))old.push(k)}old.forEach(k=>localStorage.removeItem(k));
+    Object.entries(trPending).forEach(([k,v])=>{if(TR_KEYS(k)&&typeof v==="string")localStorage.setItem(k,v)})}catch(e){trMsg("Bu tarayıcı kayda izin vermiyor.","err");return}
+  trMsg("İlerlemen yüklendi! Oyun yenileniyor…","ok");setTimeout(()=>location.reload(),900)});
+$("trClose").addEventListener("click",()=>$("trOv").classList.remove("show"));
+$("helpTr").addEventListener("click",showTransfer);$("bdTr").addEventListener("click",showTransfer);
 
 /* ================= UYGULAMA (ANA EKRAN) ================= */
 if("serviceWorker" in navigator&&location.protocol==="https:")window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));
