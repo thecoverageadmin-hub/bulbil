@@ -82,6 +82,20 @@ button.pri{background:var(--red);color:#fff;border-color:var(--red)}
 .inst[hidden]{display:none}.inst img{border-radius:9px;flex:none}.inst div{flex:1}
 .inst button{min-height:40px;padding:0 12px;flex:none}#instX{border:0;background:transparent;color:var(--mute);padding:0 8px}
 .share-ico{display:inline-block;vertical-align:-3px}
+.tdk{margin:10px 0 4px;text-align:center;font-size:15px}.tdk:empty{display:none}
+.tdk a{color:var(--red);font-weight:600;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;gap:6px}
+.tdk a:hover{text-decoration:underline}
+.bdlink{width:100%;margin-top:8px;background:transparent;border-style:dashed}
+.hintbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 0 8px}
+.hints2{display:flex;gap:4px}.hints2 span{width:26px;height:30px;border-radius:6px;border:1.5px dashed var(--line);display:flex;align-items:center;justify-content:center;font:700 16px "Barlow Condensed",sans-serif}
+.hints2 span.on{background:var(--good);border:0;color:#fff}
+#hintBtn{min-height:40px;padding:0 12px;font-size:14px;white-space:nowrap}#hintBtn:disabled{opacity:.5;cursor:not-allowed}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:10px}
+.bd{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px}
+.bd i{flex:none;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 15px "Barlow Condensed",sans-serif;font-style:normal;background:var(--key);color:var(--mute)}
+.bd.on i{background:var(--mid);color:#fff}.bd b{display:block;font-size:14px;line-height:1.2}.bd small{color:var(--mute);font-size:12px;line-height:1.25;display:block}
+.bd:not(.on){opacity:.6}
+.toast.badge{background:var(--mid);color:#111}
 .mute{color:var(--mute);font-size:14px;text-align:center}
 .stars{color:var(--mid);font-size:22px;letter-spacing:2px;white-space:nowrap}
 .grow.shake{animation:shake .4s}
@@ -173,6 +187,7 @@ button.pri{background:var(--red);color:#fff;border-color:var(--red)}
     <div id="lvmap"></div>
     <div id="lvplay" hidden>
       <div class="lvbar"><button id="lvBack">← Seviyeler</button><span id="lvHead"></span></div>
+      <div class="hintbar"><div class="hints2" id="hintSlots" aria-label="İpucu harfleri"></div><button id="hintBtn"></button></div>
       <div class="grid" id="sgrid" aria-label="Seviye tahmin ızgarası"></div>
       <div class="kb" id="skb"></div>
     </div>
@@ -201,7 +216,10 @@ button.pri{background:var(--red);color:#fff;border-color:var(--red)}
   <p id="endText"></p>
   <div class="stats" id="stats"></div>
   <div class="share" id="shareBox"></div>
-  <div class="acts"><button class="pri" id="copyBtn">Sonucu kopyala</button><button id="otherBtn"></button></div>
+  <div class="tdk" id="endTdk"></div>
+  <div class="acts"><button class="pri" id="shareBtn">Paylaş</button><button id="copyBtn">Kopyala</button></div>
+  <div class="acts" style="margin-top:8px"><button id="otherBtn"></button></div>
+  <button class="bdlink" id="endBadges">Rozetlerim</button>
   <div class="acts" style="margin-top:8px"><button id="practiceBtn">Pratik yap</button><button id="closeEnd">Kapat</button></div>
   <p class="next" id="next"></p>
 </div></div>
@@ -211,7 +229,16 @@ button.pri{background:var(--red);color:#fff;border-color:var(--red)}
   <p id="lvText"></p>
   <div id="lvAns"></div>
   <p id="lvNote" style="font-weight:600;color:var(--good)"></p>
+  <div class="tdk" id="lvTdk"></div>
   <div class="acts" style="margin-top:14px"><button class="pri" id="lvNext"></button><button id="lvMapBtn">Seviyeler</button></div>
+  <div class="acts" style="margin-top:8px" id="lvShareRow"><button id="lvShare">Sonucu paylaş</button></div>
+</div></div>
+
+<div class="ov" id="bdOv"><div class="dlg">
+  <h2>Rozetler</h2>
+  <p id="bdSum" class="mute" style="text-align:left"></p>
+  <div class="badges" id="bdList"></div>
+  <div class="acts" style="margin-top:14px"><button class="pri" id="bdClose">Kapat</button></div>
 </div></div>
 
 <div class="ov" id="helpOv"><div class="dlg">
@@ -222,6 +249,9 @@ button.pri{background:var(--red);color:#fff;border-color:var(--red)}
   <p><span class="ex"><span class="tile g">k</span></span> harf doğru yerde &nbsp; <span class="ex"><span class="tile y">a</span></span> kelimede var, yeri yanlış &nbsp; <span class="ex"><span class="tile x">l</span></span> kelimede yok</p>
   <h3>Seviyeler</h3>
   <p>4, 5 ve 6 harfli kelimeler için ayrı ayrı 30'ar seviye var, istediğinden başla. Ne kadar az tahminde bulursan o kadar çok yıldız: 1-2 tahmin ★★★, 3-4 tahmin ★★, 5-6 tahmin ★. Bilemezsen doğru kelime gösterilir ve seviye yeni bir kelimeyle baştan başlar. İlerlemen bu cihazda kaydedilir.</p>
+  <p>Takılırsan seviyelerde günde 3 ipucu hakkın var: her ipucu kelimenin bir harfini yerinde açar. İpucu kullandığın seviyede en fazla ★★ alabilirsin.</p>
+  <h3>Rozetler</h3>
+  <p>Her gün oynayarak, seviyeleri bitirerek ve az tahminde bilerek rozet topla. Rozetlerini Skor penceresinden görebilirsin.</p>
   <h3>İlbil</h3>
   <p>Gizli ili bul. Her tahminde gizli ile olan uzaklığı, gizli ilin yönünü (ok) ve yakınlık yüzdesini görürsün. 2 yanlıştan sonra bölge, 4 yanlıştan sonra plaka ipucu açılır.</p>
   <div class="acts" style="margin-top:14px"><button class="pri" id="closeHelp">Başla</button></div>
@@ -251,6 +281,58 @@ let toastT;function toast(t){const e=$("toast");e.textContent=t;e.classList.add(
 
 function getStats(m){return store.get("ilbil-stats-"+m)||{played:0,wins:0,streak:0,best:0,last:0}}
 function saveStats(m,win){const s=getStats(m);if(s.last===dayNo)return;s.played++;if(win){s.wins++;s.streak=s.last===dayNo-1?s.streak+1:1;s.best=Math.max(s.best,s.streak)}else s.streak=0;s.last=dayNo;store.set("ilbil-stats-"+m,s)}
+
+/* ================= ORTAK YARDIMCILAR ================= */
+const SITE=location.origin&&location.origin.startsWith("http")?location.origin.replace(/^https?:\/\//,""):"bulbil.vercel.app";
+const tdkLink=w=>`<a href="https://sozluk.gov.tr/kelime/${encodeURIComponent(w)}" target="_blank" rel="noopener">“${w.toLocaleUpperCase("tr")}” ne demek? TDK sözlüğünde bak →</a>`;
+const gridEmoji=(gs,ans)=>gs.map(w=>score(w,ans).map(s=>({g:"🟩",y:"🟨",x:"⬛"})[s]).join("")).join("\n");
+async function shareText(text,btn){
+  const full=text+"\nhttps://"+SITE;
+  if(navigator.share){try{await navigator.share({text:full});return}catch(e){if(e&&e.name==="AbortError")return}}
+  try{await navigator.clipboard.writeText(full);flash(btn,"Kopyalandı! Şimdi yapıştır")}catch(e){flash(btn,"Kopyalanamadı")}
+}
+function flash(btn,t){if(!btn)return;const o=btn.dataset.t||btn.textContent;btn.dataset.t=o;btn.textContent=t;setTimeout(()=>btn.textContent=o,2200)}
+
+/* ================= ROZETLER ================= */
+const BADGES=[
+  ["ilk","İlk adım","İlk kelimeni bul","1"],
+  ["seri3","Alışkanlık","3 gün üst üste oyna","3"],
+  ["seri7","Bir hafta","7 gün üst üste oyna","7"],
+  ["seri30","Bir ay","30 gün üst üste oyna","30"],
+  ["tek","Tek atış","Bir kelimeyi ilk tahminde bil","1x"],
+  ["iki","Keskin göz","Bir kelimeyi 2 tahminde bil","2x"],
+  ["son","Son anda","Bir kelimeyi 6. tahminde bil","6."],
+  ["yol4","4 harf ustası","4 harfli 30 seviyeyi bitir","4"],
+  ["yol5","5 harf ustası","5 harfli 30 seviyeyi bitir","5"],
+  ["yol6","6 harf ustası","6 harfli 30 seviyeyi bitir","6"],
+  ["y50","Yıldız avcısı","Seviyelerde 50 yıldız topla","★"],
+  ["mukemmel","Kusursuz yol","Bir yolun 30 seviyesinin hepsinden ★★★ al","3★"],
+  ["gezgin","Gezgin","Günün ilini bul","İl"],
+  ["haritaci","Haritacı","Günün ilini 2 tahminde bul","81"],
+];
+const bdGot=()=>store.get("bulbil-badges")||{};
+function playDays(){const d=store.get("bulbil-days")||[];if(!d.includes(dayNo)){d.push(dayNo);store.set("bulbil-days",d)}return d}
+function dayStreak(){const d=new Set(store.get("bulbil-days")||[]);let n=0,x=dayNo;while(d.has(x)){n++;x--}return n}
+function award(ids){const got=bdGot();const fresh=ids.filter(id=>!got[id]);if(!fresh.length)return;
+  fresh.forEach(id=>got[id]=dayNo);store.set("bulbil-badges",got);
+  fresh.forEach((id,i)=>setTimeout(()=>{const b=BADGES.find(x=>x[0]===id);const e=$("toast");e.classList.add("badge");toast("Rozet kazandın: "+b[1]);setTimeout(()=>e.classList.remove("badge"),1700)},400+i*1900));
+}
+function badgeCheck(ev){ // ev: {win,tries,mode}
+  playDays();const ids=[];const st=dayStreak();
+  if(st>=3)ids.push("seri3");if(st>=7)ids.push("seri7");if(st>=30)ids.push("seri30");
+  if(ev.win&&ev.mode!=="i"){ids.push("ilk");if(ev.tries===1)ids.push("tek");if(ev.tries===2)ids.push("iki");if(ev.tries===6)ids.push("son")}
+  if(ev.win&&ev.mode==="i"){ids.push("gezgin");if(ev.tries<=2)ids.push("haritaci")}
+  if(ev.mode==="s"){const P=lvAll();let tot=0;TRACKS.forEach(n=>{const s=P[n].s,v=Object.values(s);tot+=v.reduce((a,b)=>a+b,0);
+      if(Object.keys(s).length>=LVN)ids.push("yol"+n);if(v.length>=LVN&&v.every(x=>x===3))ids.push("mukemmel")});
+    if(tot>=50)ids.push("y50")}
+  award(ids);
+}
+function showBadges(){const got=bdGot(),n=Object.keys(got).length;
+  $("bdSum").textContent=`${n}/${BADGES.length} rozet kazandın · Oyun serin: ${dayStreak()} gün`;
+  $("bdList").innerHTML=BADGES.map(([id,ad,ac,ic])=>`<div class="bd${got[id]?" on":""}"><i>${ic}</i><div><b>${ad}</b><small>${ac}</small></div></div>`).join("");
+  document.querySelectorAll(".ov.show").forEach(o=>o.classList.remove("show"));$("bdOv").classList.add("show")}
+$("bdClose").addEventListener("click",()=>$("bdOv").classList.remove("show"));
+$("endBadges").addEventListener("click",showBadges);
 
 /* ================= KELİME MOTORU ================= */
 const ROWS=["ertyuıopğü","asdfghjklşi","+zcvbnmöç-"];
@@ -301,7 +383,7 @@ document.addEventListener("keydown",e=>{
 /* ================= GÜNLÜK KELİME ================= */
 const kOrder=shuffled(CEVAP.length,1453);
 const K=Wordle("grid","kb",(W,win)=>{if(W.done&&!W.practice)saveStats("k",win);if(W.skey)store.set(W.skey,{g:W.g,done:W.done})},
-  (W,win)=>{if(!win)toast(W.ans.toLocaleUpperCase("tr"));setTimeout(()=>showEnd("k"),win?200:900)});
+  (W,win)=>{if(!W.practice)badgeCheck({win,tries:W.g.length,mode:"k"});if(!win)toast(W.ans.toLocaleUpperCase("tr"));setTimeout(()=>showEnd("k"),win?200:900)});
 function kStart(practice){
   K.practice=practice;
   if(practice){K.skey=null;K.load(CEVAP[Math.floor(Math.random()*CEVAP.length)])}
@@ -318,10 +400,28 @@ const lvOpen=n=>{const p=lvAll()[n].s;let m=1;while(p[m])m++;return Math.min(m,L
 const lvWord=(n,i)=>{const pool=LV[n],t=lvAll()[n].t[i]||0;if(!t||pool.length<=LVN)return pool[i-1];return pool[LVN+((i-1)*7+t*13)%(pool.length-LVN)]};
 const starsOf=t=>t<=2?3:t<=4?2:1;
 const starStr=n=>"★".repeat(n)+"☆".repeat(3-n);
-const S=Wordle("sgrid","skb",W=>{if(!W.done)store.set("bulbil-cur",{n:lvLen,i:lvNow,w:W.ans,g:W.g})},(W,win)=>{
+const HINTS_PER_DAY=3;
+let lvHints=[];
+const hintLeft=()=>{const h=store.get("bulbil-hint");return h&&h.d===dayNo?Math.max(0,HINTS_PER_DAY-h.u):HINTS_PER_DAY};
+function hintRender(){
+  const n=S.n||4;$("hintSlots").innerHTML=Array.from({length:n},(_,i)=>`<span class="${lvHints.includes(i)?"on":""}">${lvHints.includes(i)?S.ans[i].toLocaleUpperCase("tr"):""}</span>`).join("");
+  const left=hintLeft();$("hintBtn").textContent=left?`İpucu · ${left} hak`:"İpucu hakkın yarın yenilenir";
+  $("hintBtn").disabled=!left||S.done||lvHints.length>=n-1;
+}
+$("hintBtn").addEventListener("click",()=>{
+  if(!hintLeft()||S.done)return;
+  const known=new Set(lvHints);S.g.forEach(w=>score(w,S.ans).forEach((s,i)=>{if(s==="g")known.add(i)}));
+  const pool=[...Array(S.n).keys()].filter(i=>!known.has(i));
+  if(!pool.length||lvHints.length>=S.n-1){toast("Açılacak harf kalmadı");return}
+  const pos=pool[Math.floor(Math.random()*pool.length)];lvHints.push(pos);
+  const h=store.get("bulbil-hint");store.set("bulbil-hint",{d:dayNo,u:(h&&h.d===dayNo?h.u:0)+1});
+  const c=store.get("bulbil-cur");if(c){c.h=lvHints;store.set("bulbil-cur",c)}
+  hintRender();toast(`${pos+1}. harf: ${S.ans[pos].toLocaleUpperCase("tr")}`);
+});
+const S=Wordle("sgrid","skb",W=>{if(!W.done)store.set("bulbil-cur",{n:lvLen,i:lvNow,w:W.ans,g:W.g,h:lvHints});hintRender()},(W,win)=>{
   store.set("bulbil-cur",null);
   const P=lvAll(),p=P[lvLen];let st=0;
-  if(win){st=starsOf(W.g.length);p.s[lvNow]=Math.max(p.s[lvNow]||0,st);delete p.t[lvNow]}
+  if(win){st=Math.min(starsOf(W.g.length),lvHints.length?2:3);p.s[lvNow]=Math.max(p.s[lvNow]||0,st);delete p.t[lvNow]}
   else p.t[lvNow]=(p.t[lvNow]||0)+1;
   store.set("bulbil-lv2",P);
   $("lvTitle").textContent=win?["Mükemmel!","Mükemmel!","Harika!","Harika!","Güzel!","Son anda!"][W.g.length-1]:"Bilemedin";
@@ -330,12 +430,19 @@ const S=Wordle("sgrid","skb",W=>{if(!W.done)store.set("bulbil-cur",{n:lvLen,i:lv
   const nx=lvNow+1;
   $("lvNote").textContent=win&&nx>LVN?`${lvLen} harfli tüm seviyeleri bitirdin, tebrikler!`:"";
   $("lvNext").textContent=win?(nx<=LVN?"Sonraki seviye":"Seviyelere dön"):"Seviyeye baştan başla";
+  $("lvTdk").innerHTML=tdkLink(W.ans);
+  $("lvShareRow").hidden=!win;
+  lvShareTxt=win?`Bulbil Seviyeler · ${lvLen} harf · Seviye ${lvNow} ${starStr(st)}${lvHints.length?" (ipuçlu)":""}\n${gridEmoji(W.g,W.ans)}`:"";
+  if(win&&lvHints.length)$("lvText").innerHTML+=`<br><span class="mute">İpucu kullandığın için en fazla ★★</span>`;
+  badgeCheck({win,tries:W.g.length,mode:"s"});
+  hintRender();
   $("lvOv").classList.add("show");
 });
 function lvMap(){
   lvNow=0;$("lvplay").hidden=true;$("lvmap").hidden=false;
   const P=lvAll(),p=P[lvLen].s,open=lvOpen(lvLen),tot=Object.values(p).reduce((a,b)=>a+b,0),done=Object.keys(p).length;
   let h=`<div class="seg" role="tablist">${TRACKS.map(n=>{const d=Object.keys(P[n].s).length;return`<button role="tab" data-tr="${n}" class="${n===lvLen?"on":""}" aria-selected="${n===lvLen}">${n} harf<small>${d}/${LVN}</small></button>`}).join("")}</div>`;
+  h+=`<button class="bdlink" id="lvBadges" style="margin:0 0 12px">Rozetlerim · ${Object.keys(bdGot()).length}/${BADGES.length}</button>`;
   h+=`<div class="lvsum"><div><b>${done}</b>/${LVN} seviye</div><div><b>${tot}</b>/${LVN*3} yıldız</div></div><div class="bar"><i style="width:${done/LVN*100}%"></i></div><div class="lvgrid">`;
   for(let i=1;i<=LVN;i++){const s=p[i]||0,cls=s?"ok":i===open?"now":i>open?"lock":"";
     h+=`<button class="lv ${cls}" data-lv="${i}" ${i>open?"disabled":""} aria-label="Seviye ${i}${s?`, ${s} yıldız`:""}">${i}<span>${s?starStr(s):i===open?"Oyna":""}</span></button>`}
@@ -347,18 +454,20 @@ function lvPlay(i){
   lvNow=i;$("lvmap").hidden=true;$("lvplay").hidden=false;
   $("lvHead").innerHTML=`<b>Seviye ${i}</b> · ${lvLen} harf`;
   const w=lvWord(lvLen,i),c=store.get("bulbil-cur");
-  const g=c&&c.n===lvLen&&c.i===i&&c.w===w?c.g:[];
-  store.set("bulbil-cur",{n:lvLen,i,w,g});
-  S.load(w,g);route();window.scrollTo(0,0);
+  const same=c&&c.n===lvLen&&c.i===i&&c.w===w,g=same?c.g:[];
+  lvHints=same&&c.h?c.h:[];
+  store.set("bulbil-cur",{n:lvLen,i,w,g,h:lvHints});
+  S.load(w,g);hintRender();route();window.scrollTo(0,0);
 }
 $("lvmap").addEventListener("click",e=>{const t=e.target.closest("[data-tr]");if(t){lvLen=+t.dataset.tr;store.set("bulbil-track",lvLen);lvMap();return}
   const b=e.target.closest("button.lv");if(b&&!b.disabled)lvPlay(+b.dataset.lv)});
 $("lvBack").addEventListener("click",lvMap);
 function lvResume(){const c=store.get("bulbil-cur");if(!c)return false;lvLen=c.n;store.set("bulbil-track",lvLen);lvPlay(c.i);return true}
-$("lvmap").addEventListener("click",e=>{if(e.target.closest("#lvResume"))lvResume()});
+$("lvmap").addEventListener("click",e=>{if(e.target.closest("#lvResume"))lvResume();if(e.target.closest("#lvBadges"))showBadges()});
 $("lvNext").addEventListener("click",()=>{$("lvOv").classList.remove("show");const win=S.g.includes(S.ans);
   if(!win)lvPlay(lvNow);else if(lvNow+1<=LVN)lvPlay(lvNow+1);else lvMap()});
 $("lvMapBtn").addEventListener("click",()=>{$("lvOv").classList.remove("show");lvMap()});
+let lvShareTxt="";$("lvShare").addEventListener("click",()=>lvShareTxt&&shareText(lvShareTxt,$("lvShare")));
 
 /* ================= İL ================= */
 const IL=[["Adana",37.00,35.32,"Akdeniz"],["Adıyaman",37.76,38.28,"Güneydoğu Anadolu"],["Afyonkarahisar",38.76,30.54,"Ege"],["Ağrı",39.72,43.05,"Doğu Anadolu"],["Amasya",40.65,35.83,"Karadeniz"],["Ankara",39.93,32.86,"İç Anadolu"],["Antalya",36.89,30.71,"Akdeniz"],["Artvin",41.18,41.82,"Karadeniz"],["Aydın",37.85,27.85,"Ege"],["Balıkesir",39.65,27.88,"Marmara"],["Bilecik",40.14,29.98,"Marmara"],["Bingöl",38.88,40.50,"Doğu Anadolu"],["Bitlis",38.40,42.11,"Doğu Anadolu"],["Bolu",40.74,31.61,"Karadeniz"],["Burdur",37.72,30.29,"Akdeniz"],["Bursa",40.19,29.06,"Marmara"],["Çanakkale",40.15,26.41,"Marmara"],["Çankırı",40.60,33.62,"İç Anadolu"],["Çorum",40.55,34.95,"Karadeniz"],["Denizli",37.78,29.09,"Ege"],["Diyarbakır",37.91,40.24,"Güneydoğu Anadolu"],["Edirne",41.68,26.56,"Marmara"],["Elazığ",38.68,39.22,"Doğu Anadolu"],["Erzincan",39.75,39.49,"Doğu Anadolu"],["Erzurum",39.90,41.27,"Doğu Anadolu"],["Eskişehir",39.78,30.52,"İç Anadolu"],["Gaziantep",37.07,37.38,"Güneydoğu Anadolu"],["Giresun",40.91,38.39,"Karadeniz"],["Gümüşhane",40.46,39.48,"Karadeniz"],["Hakkari",37.57,43.74,"Doğu Anadolu"],["Hatay",36.20,36.16,"Akdeniz"],["Isparta",37.76,30.55,"Akdeniz"],["Mersin",36.80,34.64,"Akdeniz"],["İstanbul",41.01,28.98,"Marmara"],["İzmir",38.42,27.14,"Ege"],["Kars",40.60,43.10,"Doğu Anadolu"],["Kastamonu",41.39,33.78,"Karadeniz"],["Kayseri",38.73,35.49,"İç Anadolu"],["Kırklareli",41.74,27.22,"Marmara"],["Kırşehir",39.15,34.16,"İç Anadolu"],["Kocaeli",40.77,29.92,"Marmara"],["Konya",37.87,32.48,"İç Anadolu"],["Kütahya",39.42,29.98,"Ege"],["Malatya",38.36,38.31,"Doğu Anadolu"],["Manisa",38.61,27.43,"Ege"],["Kahramanmaraş",37.58,36.94,"Akdeniz"],["Mardin",37.31,40.74,"Güneydoğu Anadolu"],["Muğla",37.22,28.36,"Ege"],["Muş",38.75,41.51,"Doğu Anadolu"],["Nevşehir",38.62,34.71,"İç Anadolu"],["Niğde",37.97,34.68,"İç Anadolu"],["Ordu",40.98,37.88,"Karadeniz"],["Rize",41.02,40.52,"Karadeniz"],["Sakarya",40.78,30.40,"Marmara"],["Samsun",41.29,36.33,"Karadeniz"],["Siirt",37.93,41.94,"Güneydoğu Anadolu"],["Sinop",42.03,35.15,"Karadeniz"],["Sivas",39.75,37.02,"İç Anadolu"],["Tekirdağ",40.98,27.51,"Marmara"],["Tokat",40.31,36.55,"Karadeniz"],["Trabzon",41.00,39.72,"Karadeniz"],["Tunceli",39.11,39.55,"Doğu Anadolu"],["Şanlıurfa",37.16,38.80,"Güneydoğu Anadolu"],["Uşak",38.68,29.41,"Ege"],["Van",38.49,43.38,"Doğu Anadolu"],["Yozgat",39.82,34.81,"İç Anadolu"],["Zonguldak",41.45,31.79,"Karadeniz"],["Aksaray",38.37,34.03,"İç Anadolu"],["Bayburt",40.26,40.23,"Karadeniz"],["Karaman",37.18,33.22,"İç Anadolu"],["Kırıkkale",39.85,33.51,"İç Anadolu"],["Batman",37.88,41.13,"Güneydoğu Anadolu"],["Şırnak",37.52,42.46,"Güneydoğu Anadolu"],["Bartın",41.63,32.34,"Karadeniz"],["Ardahan",41.11,42.70,"Doğu Anadolu"],["Iğdır",39.92,44.05,"Doğu Anadolu"],["Yalova",40.66,29.27,"Marmara"],["Karabük",41.20,32.62,"Karadeniz"],["Kilis",36.72,37.12,"Güneydoğu Anadolu"],["Osmaniye",37.07,36.25,"Akdeniz"],["Düzce",40.84,31.16,"Karadeniz"]].map((c,i)=>({ad:c[0],lat:c[1],lon:c[2],bolge:c[3],plaka:String(i+1).padStart(2,"0")}));
@@ -405,6 +514,7 @@ function iSubmit(name){
   if(win||I.g.length>=MAXG){I.done=true;if(!I.practice)saveStats("i",win)}
   $("imsg").textContent=I.done?"":`${MAXG-I.g.length} hakkın kaldı.`;
   if(I.key)store.set(I.key,{g:I.g,done:I.done});
+  if(I.done&&!I.practice)badgeCheck({win,tries:I.g.length,mode:"i"});
   iRender();if(I.done)setTimeout(()=>showEnd("i"),700);
 }
 function iShare(){const win=I.g.includes(I.t.ad);
@@ -437,20 +547,21 @@ function showEnd(m){
   endMode=m;const st=m==="k"?K:I,ans=m==="k"?K.ans:I.t.ad,win=st.g.includes(ans);
   $("endTitle").textContent=win?["Efsane!","Harika!","Çok iyi!","Güzel!","Az kalsın!","Son anda!"][st.g.length-1]:"Bu sefer olmadı";
   $("endText").innerHTML=m==="k"?`Günün kelimesi: <b>${ans.toLocaleUpperCase("tr")}</b>`:`Gizli il: <b>${ans}</b> <span class="plate"><i>TR</i><span>${I.t.plaka}</span></span>`;
-  statHtml(m);$("shareBox").textContent=(m==="k"?kShare():iShare())+"\n"+location.host;
+  statHtml(m);$("shareBox").textContent=(m==="k"?kShare():iShare());
+  $("endTdk").innerHTML=m==="k"?tdkLink(ans):"";
   const o=m==="k"?"i":"k",od=(o==="k"?K:I).done;
   $("otherBtn").textContent=od?`${NAME[o]} modu`:`Şimdi ${NAME[o]} modunu oyna`;
-  $("otherBtn").hidden=false;$("copyBtn").hidden=false;$("practiceBtn").hidden=false;
+  $("otherBtn").hidden=false;$("copyBtn").hidden=false;$("shareBtn").hidden=false;$("practiceBtn").hidden=false;
   $("endOv").classList.add("show");
 }
 function statHtml(m){const s=getStats(m);$("stats").innerHTML=[[s.played,"Oynanan"],[s.played?Math.round(s.wins/s.played*100):0,"Kazanma %"],[s.streak,"Seri"],[s.best,"En iyi seri"]].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join("")}
 $("statBtn").addEventListener("click",()=>{if(cur==="s"){lvMap();return}const st=cur==="k"?K:I;if(st.done){showEnd(cur);return}
   endMode=cur;$("endTitle").textContent=NAME[cur]+" skorların";$("endText").textContent="Bugünün bulmacasını bitirince sonucunu buradan paylaşabilirsin.";
-  statHtml(cur);$("shareBox").textContent="Henüz sonuç yok.";$("copyBtn").hidden=true;$("otherBtn").hidden=true;$("practiceBtn").hidden=true;$("endOv").classList.add("show")});
-$("copyBtn").addEventListener("click",async()=>{const t=$("shareBox").textContent;
-  try{await navigator.clipboard.writeText(t);$("copyBtn").textContent="Kopyalandı!"}
-  catch(e){const r=document.createRange();r.selectNodeContents($("shareBox"));const s=getSelection();s.removeAllRanges();s.addRange(r);$("copyBtn").textContent="Seçildi, Ctrl+C ile kopyala"}
-  setTimeout(()=>$("copyBtn").textContent="Sonucu kopyala",2200)});
+  statHtml(cur);$("shareBox").textContent="Henüz sonuç yok.";$("endTdk").innerHTML="";$("copyBtn").hidden=true;$("shareBtn").hidden=true;$("otherBtn").hidden=true;$("practiceBtn").hidden=true;$("endOv").classList.add("show")});
+$("shareBtn").addEventListener("click",()=>shareText($("shareBox").textContent,$("shareBtn")));
+$("copyBtn").addEventListener("click",async()=>{const t=$("shareBox").textContent+"\nhttps://"+SITE;
+  try{await navigator.clipboard.writeText(t);flash($("copyBtn"),"Kopyalandı!")}
+  catch(e){const r=document.createRange();r.selectNodeContents($("shareBox"));const s=getSelection();s.removeAllRanges();s.addRange(r);flash($("copyBtn"),"Seçildi, kopyala")}});
 $("otherBtn").addEventListener("click",()=>{$("endOv").classList.remove("show");location.hash=endMode==="k"?"il":"kelime"});
 $("practiceBtn").addEventListener("click",()=>{$("endOv").classList.remove("show");if(endMode==="k")kStart(true);else iStart(true);route()});
 $("closeEnd").addEventListener("click",()=>$("endOv").classList.remove("show"));
