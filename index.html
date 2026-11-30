@@ -58,6 +58,8 @@ button.pri{background:var(--red);color:#fff;border-color:var(--red)}
 .lvgrid{margin-top:14px}
 .ans{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:6px;width:min(calc(var(--n) * 58px),100%);margin:8px auto}
 .ans .tile{animation:none}
+.resume{width:100%;min-height:60px;margin-bottom:12px;background:var(--good);border-color:var(--good);color:#fff;font:700 18px Barlow,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.resume small{font:500 13px Barlow,sans-serif;opacity:.9}
 .mute{color:var(--mute);font-size:14px;text-align:center}
 .stars{color:var(--mid);font-size:22px;letter-spacing:2px;white-space:nowrap}
 .grow.shake{animation:shake .4s}
@@ -287,7 +289,8 @@ const lvOpen=n=>{const p=lvAll()[n].s;let m=1;while(p[m])m++;return Math.min(m,L
 const lvWord=(n,i)=>{const pool=LV[n],t=lvAll()[n].t[i]||0;if(!t||pool.length<=LVN)return pool[i-1];return pool[LVN+((i-1)*7+t*13)%(pool.length-LVN)]};
 const starsOf=t=>t<=2?3:t<=4?2:1;
 const starStr=n=>"★".repeat(n)+"☆".repeat(3-n);
-const S=Wordle("sgrid","skb",()=>{},(W,win)=>{
+const S=Wordle("sgrid","skb",W=>{if(!W.done)store.set("bulbil-cur",{n:lvLen,i:lvNow,w:W.ans,g:W.g})},(W,win)=>{
+  store.set("bulbil-cur",null);
   const P=lvAll(),p=P[lvLen];let st=0;
   if(win){st=starsOf(W.g.length);p.s[lvNow]=Math.max(p.s[lvNow]||0,st);delete p.t[lvNow]}
   else p.t[lvNow]=(p.t[lvNow]||0)+1;
@@ -307,16 +310,23 @@ function lvMap(){
   h+=`<div class="lvsum"><div><b>${done}</b>/${LVN} seviye</div><div><b>${tot}</b>/${LVN*3} yıldız</div></div><div class="bar"><i style="width:${done/LVN*100}%"></i></div><div class="lvgrid">`;
   for(let i=1;i<=LVN;i++){const s=p[i]||0,cls=s?"ok":i===open?"now":i>open?"lock":"";
     h+=`<button class="lv ${cls}" data-lv="${i}" ${i>open?"disabled":""} aria-label="Seviye ${i}${s?`, ${s} yıldız`:""}">${i}<span>${s?starStr(s):i===open?"Oyna":""}</span></button>`}
+  const c=store.get("bulbil-cur");
+  if(c&&c.g&&c.g.length)h=`<button class="resume" id="lvResume">Kaldığın yerden devam et<small>${c.n} harf · Seviye ${c.i} · ${c.g.length}/6 tahmin yapıldı</small></button>`+h;
   $("lvmap").innerHTML=h+"</div>";route();
 }
 function lvPlay(i){
   lvNow=i;$("lvmap").hidden=true;$("lvplay").hidden=false;
   $("lvHead").innerHTML=`<b>Seviye ${i}</b> · ${lvLen} harf`;
-  S.load(lvWord(lvLen,i));route();window.scrollTo(0,0);
+  const w=lvWord(lvLen,i),c=store.get("bulbil-cur");
+  const g=c&&c.n===lvLen&&c.i===i&&c.w===w?c.g:[];
+  store.set("bulbil-cur",{n:lvLen,i,w,g});
+  S.load(w,g);route();window.scrollTo(0,0);
 }
 $("lvmap").addEventListener("click",e=>{const t=e.target.closest("[data-tr]");if(t){lvLen=+t.dataset.tr;store.set("bulbil-track",lvLen);lvMap();return}
   const b=e.target.closest("button.lv");if(b&&!b.disabled)lvPlay(+b.dataset.lv)});
 $("lvBack").addEventListener("click",lvMap);
+function lvResume(){const c=store.get("bulbil-cur");if(!c)return false;lvLen=c.n;store.set("bulbil-track",lvLen);lvPlay(c.i);return true}
+$("lvmap").addEventListener("click",e=>{if(e.target.closest("#lvResume"))lvResume()});
 $("lvNext").addEventListener("click",()=>{$("lvOv").classList.remove("show");const win=S.g.includes(S.ans);
   if(!win)lvPlay(lvNow);else if(lvNow+1<=LVN)lvPlay(lvNow+1);else lvMap()});
 $("lvMapBtn").addEventListener("click",()=>{$("lvOv").classList.remove("show");lvMap()});
@@ -386,6 +396,7 @@ let cur="k",endMode="k";
 const NAME={k:"Kelime",i:"İlbil"};
 function route(){
   cur=location.hash==="#il"?"i":location.hash==="#seviye"?"s":"k";
+  store.set("bulbil-tab",cur);
   [["k","kelime"],["s","seviye"],["i","il"]].forEach(([c,n])=>{$("m-"+n).classList.toggle("on",cur===c);$("tab-"+n).classList.toggle("on",cur===c)});
   if(cur==="s"){$("sub").textContent=lvNow?`Seviye ${lvNow} · ${S.n} harfli kelimeyi bul`:"4, 5 ve 6 harf için ayrı seviye yolları";return}
   const st=cur==="k"?K:I;
@@ -419,7 +430,10 @@ $("closeHelp").addEventListener("click",()=>{$("helpOv").classList.remove("show"
 const tick=()=>{const n=new Date(),t=new Date(n);t.setHours(24,0,0,0);const s=Math.floor((t-n)/1000),p=x=>String(x).padStart(2,"0");$("next").textContent=`Yeni bulmacalar: ${p(Math.floor(s/3600))}:${p(Math.floor(s%3600/60))}:${p(s%60)}`};
 tick();setInterval(tick,1000);
 
-kStart(false);iStart(false);lvMap();route();
+if(!location.hash){const t=store.get("bulbil-tab");if(t==="s"||t==="i")history.replaceState(null,"",t==="s"?"#seviye":"#il")}
+kStart(false);iStart(false);lvMap();
+route();
+if(cur==="s")lvResume();
 if(!store.get("ilbil-seen"))$("helpOv").classList.add("show");
 }
 </script>
