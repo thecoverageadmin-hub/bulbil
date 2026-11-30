@@ -1,0 +1,17 @@
+{
+  "name": "Bulbil — Günlük Bulmaca",
+  "short_name": "Bulbil",
+  "description": "Türkçe günlük kelime bulmacası, 4-5-6 harfli seviyeler ve il tahmin oyunu.",
+  "lang": "tr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f6f3ec",
+  "theme_color": "#e30a17",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

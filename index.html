@@ -4,6 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bulbil — Günlük Bulmaca</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Bulbil">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141516" media="(prefers-color-scheme: dark)">
+<meta name="description" content="Türkçe günlük kelime bulmacası, 4-5-6 harfli seviyeler ve il tahmin oyunu.">
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -40,7 +50,7 @@ button.pri{background:var(--red);color:#fff;border-color:var(--red)}
 .toast{position:fixed;left:50%;top:84px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
 .toast.show{opacity:1}
 /* Kelime */
-.grid{--n:5;display:grid;grid-template-rows:repeat(6,1fr);gap:6px;width:min(calc(var(--n) * 66px),100%);margin:6px auto 0}
+.grid{--n:5;display:grid;grid-template-rows:repeat(6,1fr);gap:6px;width:min(calc(var(--n) * 66px),100%,max(200px,calc((100svh - 470px) * var(--n) / 6)));margin:6px auto 0}
 .grow{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:6px}
 .lvsum{display:flex;justify-content:space-between;gap:12px;font-size:15px;color:var(--mute)}
 .lvsum b{font:700 26px "Barlow Condensed",sans-serif;color:var(--ink)}
@@ -62,6 +72,10 @@ button.pri{background:var(--red);color:#fff;border-color:var(--red)}
 .ans .tile{animation:none}
 .resume{width:100%;min-height:60px;margin-bottom:12px;background:var(--good);border-color:var(--good);color:#fff;font:700 18px Barlow,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .resume small{font:500 13px Barlow,sans-serif;opacity:.9}
+.inst{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 8px 8px 10px;margin-top:12px;font-size:14px;line-height:1.35}
+.inst[hidden]{display:none}.inst img{border-radius:9px;flex:none}.inst div{flex:1}
+.inst button{min-height:40px;padding:0 12px;flex:none}#instX{border:0;background:transparent;color:var(--mute);padding:0 8px}
+.share-ico{display:inline-block;vertical-align:-3px}
 .mute{color:var(--mute);font-size:14px;text-align:center}
 .stars{color:var(--mid);font-size:22px;letter-spacing:2px;white-space:nowrap}
 .grow.shake{animation:shake .4s}
@@ -129,6 +143,13 @@ button.pri{background:var(--red);color:#fff;border-color:var(--red)}
     <div><h1><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 30c0-9 7-16 16-16 6 0 10 3 12 7l6 1-5 4c0 9-7 14-15 14-6 0-10-2-13-5l-7 3 3-6c-1-1-2-1-2-2z" fill="var(--red)"/><path d="M14 29c4 5 12 6 17 1-6 1-11 0-17-1z" fill="light-dark(#fff,#1f2123)" opacity=".55"/><circle cx="30" cy="20" r="2.2" fill="#fff"/><circle cx="30.4" cy="20" r="1.1" fill="#111"/></svg>Bul<span>bil</span></h1><p class="sub" id="sub"></p></div>
     <div class="hbtn"><button id="helpBtn" aria-label="Nasıl oynanır">?</button><button id="statBtn">Skor</button></div>
   </header>
+
+  <div class="inst" id="inst" hidden>
+    <img src="/apple-touch-icon.png" alt="" width="40" height="40">
+    <div id="instTxt"></div>
+    <button id="instBtn" class="pri" hidden>Yükle</button>
+    <button id="instX" aria-label="Kapat">✕</button>
+  </div>
 
   <nav class="tabs">
     <a href="#kelime" id="tab-kelime">Kelime<small>Günün kelimesi</small></a>
@@ -436,6 +457,22 @@ if(!location.hash){const t=store.get("bulbil-tab");if(t==="s"||t==="i")history.r
 kStart(false);iStart(false);lvMap();
 route();
 if(cur==="s")lvResume();
+
+/* ================= UYGULAMA (ANA EKRAN) ================= */
+if("serviceWorker" in navigator&&location.protocol==="https:")window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));
+{
+  const standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+  const closed=store.get("bulbil-inst-x");
+  const show=html=>{$("instTxt").innerHTML=html;$("inst").hidden=false};
+  $("instX").addEventListener("click",()=>{$("inst").hidden=true;store.set("bulbil-inst-x",1)});
+  if(!standalone&&!closed){
+    if(ios)show(`<b>Bulbil'i uygulama yap:</b> Safari'de alttaki <svg class="share-ico" width="16" height="18" viewBox="0 0 16 18" aria-label="Paylaş"><path d="M8 1v11M4 5l4-4 4 4M2 9v8h12V9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> <b>Paylaş</b> → <b>Ana Ekrana Ekle</b>`);
+    let ev=null;
+    window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();ev=e;$("instBtn").hidden=false;show("<b>Bulbil'i uygulama olarak yükle</b>, ana ekrandan tek dokunuşla aç.")});
+    $("instBtn").addEventListener("click",async()=>{if(!ev)return;ev.prompt();try{await ev.userChoice}catch(e){}ev=null;$("inst").hidden=true});
+  }
+}
 if(!store.get("ilbil-seen"))$("helpOv").classList.add("show");
 }
 </script>
