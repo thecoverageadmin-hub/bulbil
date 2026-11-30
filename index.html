@@ -26,7 +26,11 @@ PICTURE: kelime modunda 6x5 karo ızgarası; il modunda 81 noktalık Türkiye ha
 COLOUR and TYPE: kâğıt beyazı, bayrak kırmızısı #e30a17 vurgu, yeşil/sarı oyun renkleri; Barlow Condensed + Barlow.
 LAYOUT: üstte başlık ve mod sekmeleri, altında oyun alanı; tek sütun, telefona göre.
 */
-:root{color-scheme:light dark;--bg:light-dark(#f6f3ec,#141516);--card:light-dark(#fff,#1f2123);--ink:light-dark(#1b1c1e,#eeece6);--mute:light-dark(#6c6a64,#9b9993);--line:light-dark(#ddd7ca,#3a3d41);--red:#e30a17;--dot:light-dark(#cfc8b8,#3d4146);--good:#1f9d55;--mid:#d9a400;--miss:light-dark(#4b4a47,#2a2c2f);--key:light-dark(#e6e1d6,#33363a)}
+:root{--ld0:#f6f3ec;--ld1:#fff;--ld2:#1b1c1e;--ld3:#6c6a64;--ld4:#ddd7ca;--ld5:#cfc8b8;--ld6:#4b4a47;--ld7:#e6e1d6;--ld8:#e8f5ec;--ld9:#c9c6bf;--ld10:#3d3c3a;--ld11:#8d8a83}
+@media (prefers-color-scheme: dark){:root:not([data-theme=light]){--ld0:#141516;--ld1:#1f2123;--ld2:#eeece6;--ld3:#9b9993;--ld4:#3a3d41;--ld5:#3d4146;--ld6:#2a2c2f;--ld7:#33363a;--ld8:#1d3326;--ld9:#8a8c90;--ld10:#0b0c0d;--ld11:#7a7d82}}
+:root[data-theme=dark]{--ld0:#141516;--ld1:#1f2123;--ld2:#eeece6;--ld3:#9b9993;--ld4:#3a3d41;--ld5:#3d4146;--ld6:#2a2c2f;--ld7:#33363a;--ld8:#1d3326;--ld9:#8a8c90;--ld10:#0b0c0d;--ld11:#7a7d82}
+
+:root{color-scheme:light dark;--bg:var(--ld0);--card:var(--ld1);--ink:var(--ld2);--mute:var(--ld3);--line:var(--ld4);--red:#e30a17;--dot:var(--ld5);--good:#1f9d55;--mid:#d9a400;--miss:var(--ld6);--key:var(--ld7)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
@@ -50,7 +54,7 @@ button.pri{background:var(--red);color:#fff;border-color:var(--red)}
 .toast{position:fixed;left:50%;top:84px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
 .toast.show{opacity:1}
 /* Kelime */
-.grid{--n:5;display:grid;grid-template-rows:repeat(6,1fr);gap:6px;width:min(calc(var(--n) * 66px),100%,max(200px,calc((100svh - 470px) * var(--n) / 6)));margin:6px auto 0}
+.grid{--n:5;display:grid;grid-template-rows:repeat(6,1fr);gap:6px;width:min(calc(var(--n) * 66px),100%,max(200px,calc((100vh - 470px) * var(--n) / 6)));width:min(calc(var(--n) * 66px),100%,max(200px,calc((100svh - 470px) * var(--n) / 6)));margin:6px auto 0}
 .grow{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:6px}
 .lvsum{display:flex;justify-content:space-between;gap:12px;font-size:15px;color:var(--mute)}
 .lvsum b{font:700 26px "Barlow Condensed",sans-serif;color:var(--ink)}
@@ -59,7 +63,7 @@ button.pri{background:var(--red);color:#fff;border-color:var(--red)}
 .lvgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:8px}
 .lv{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;min-height:58px;padding:4px 0;font:700 20px "Barlow Condensed",sans-serif;border-radius:12px}
 .lv span{font:600 11px Barlow,sans-serif;color:var(--mid);letter-spacing:1px;min-height:14px}
-.lv.ok{background:light-dark(#e8f5ec,#1d3326);border-color:var(--good)}
+.lv.ok{background:var(--ld8);border-color:var(--good)}
 .lv.now{background:var(--red);border-color:var(--red);color:#fff}.lv.now span{color:#fff;letter-spacing:0}
 .lv.lock{opacity:.45;cursor:not-allowed}
 .lvbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
@@ -84,14 +88,14 @@ button.pri{background:var(--red);color:#fff;border-color:var(--red)}
 .tile.fill{border-color:var(--mute);animation:pop .12s}
 @keyframes pop{50%{transform:scale(1.08)}}
 .tile.g,.tile.y,.tile.x{color:#fff;border-color:transparent;animation:flip .45s backwards}
-.tile.g{background:var(--good)}.tile.y{background:var(--mid)}.tile.x{background:var(--miss);color:light-dark(#c9c6bf,#8a8c90)}
+.tile.g{background:var(--good)}.tile.y{background:var(--mid)}.tile.x{background:var(--miss);color:var(--ld9)}
 @keyframes flip{0%{transform:rotateX(90deg)}100%{transform:rotateX(0)}}
 @media(prefers-reduced-motion:reduce){.tile,.grow,.pin{animation:none!important;transition:none!important}}
 .kb{margin-top:14px;display:grid;gap:6px;user-select:none}
 .kr{display:flex;gap:5px;justify-content:center}
 .kr button{flex:1;max-width:46px;padding:0;min-height:54px;border:0;background:var(--key);font:700 18px Barlow,sans-serif;text-transform:uppercase;border-radius:7px}
 .kr button.wide{max-width:72px;flex:1.6;font-size:13px}
-.kr button.g{background:var(--good);color:#fff}.kr button.y{background:var(--mid);color:#fff}.kr button.x{background:light-dark(#3d3c3a,#1a1b1d);color:light-dark(#8d8a83,#5d5f63);text-decoration:line-through;text-decoration-thickness:2px;opacity:.55}
+.kr button.g{background:var(--good);color:#fff}.kr button.y{background:var(--mid);color:#fff}.kr button.x{background:var(--ld10);color:var(--ld11);text-decoration:line-through;text-decoration-thickness:2px;opacity:.7}
 /* İl */
 .map{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;aspect-ratio:2.05/1;overflow:hidden}
 .map svg{position:absolute;inset:0;width:100%;height:100%}
@@ -140,7 +144,7 @@ button.pri{background:var(--red);color:#fff;border-color:var(--red)}
 <body>
 <div class="wrap">
   <header>
-    <div><h1><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 30c0-9 7-16 16-16 6 0 10 3 12 7l6 1-5 4c0 9-7 14-15 14-6 0-10-2-13-5l-7 3 3-6c-1-1-2-1-2-2z" fill="var(--red)"/><path d="M14 29c4 5 12 6 17 1-6 1-11 0-17-1z" fill="light-dark(#fff,#1f2123)" opacity=".55"/><circle cx="30" cy="20" r="2.2" fill="#fff"/><circle cx="30.4" cy="20" r="1.1" fill="#111"/></svg>Bul<span>bil</span></h1><p class="sub" id="sub"></p></div>
+    <div><h1><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 30c0-9 7-16 16-16 6 0 10 3 12 7l6 1-5 4c0 9-7 14-15 14-6 0-10-2-13-5l-7 3 3-6c-1-1-2-1-2-2z" fill="var(--red)"/><path d="M14 29c4 5 12 6 17 1-6 1-11 0-17-1z" style="fill:var(--card)" opacity=".55"/><circle cx="30" cy="20" r="2.2" fill="#fff"/><circle cx="30.4" cy="20" r="1.1" fill="#111"/></svg>Bul<span>bil</span></h1><p class="sub" id="sub"></p></div>
     <div class="hbtn"><button id="helpBtn" aria-label="Nasıl oynanır">?</button><button id="statBtn">Skor</button></div>
   </header>
 
