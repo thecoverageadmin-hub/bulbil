@@ -100,6 +100,32 @@ button.pri{background:var(--red);color:#fff;border-color:var(--red)}
 #trOv textarea{width:100%;font:13px/1.4 ui-monospace,Menlo,Consolas,monospace;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--bg);color:var(--ink);resize:vertical;margin-bottom:8px;overflow-wrap:anywhere}
 #trOv textarea:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .trmsg{min-height:20px;font-size:14px;font-weight:600;margin:0 0 6px}.trmsg.err{color:var(--red)}.trmsg.ok{color:var(--good)}
+@media(max-width:430px){.tabs{gap:3px;padding:3px}.tabs a{font-size:13.5px;padding:8px 1px}.tabs a small{font-size:10.5px}}
+.lbhero{background:var(--red);color:#fff;border-radius:16px;padding:18px 18px 16px;margin-bottom:16px}
+.lbhero h2{font:700 30px/1.05 "Barlow Condensed",sans-serif;margin:0 0 6px}.lbhero p{margin:0;font-size:15px;opacity:.95}
+.lbl{display:block;font-weight:600;font-size:14px;margin:0 0 4px}
+#lbNick,#lbJoinCode{width:100%;font:500 17px Barlow,sans-serif;min-height:48px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+#lbJoinCode{text-transform:uppercase;letter-spacing:2px}
+.lbor{text-align:center;color:var(--mute);margin:16px 0 10px;font-size:14px}
+.lbcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.lbtop{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.lbtop h2{font:700 26px/1.1 "Barlow Condensed",sans-serif;margin:0}.lbtop h2 small{display:block;font:500 13px Barlow,sans-serif;color:var(--mute)}
+.lbcode{font:700 22px "Barlow Condensed",sans-serif;letter-spacing:3px}
+.lbtbl{width:100%;border-collapse:collapse;font-size:15px}
+.lbtbl th{font-size:12px;font-weight:600;color:var(--mute);text-align:right;padding:4px 6px;border-bottom:1px solid var(--line)}
+.lbtbl th:first-child,.lbtbl td:first-child{text-align:left}
+.lbtbl td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.lbtbl tr.me td{font-weight:700}.lbtbl td.nm{max-width:9em;overflow:hidden;text-overflow:ellipsis}
+.lbtbl .rk{display:inline-block;width:1.6em;color:var(--mute);font-weight:600}
+.pill{display:inline-block;min-width:34px;text-align:center;border-radius:6px;padding:2px 6px;font-weight:700;font-size:13px}
+.pill.w{background:var(--good);color:#fff}.pill.l{background:var(--miss);color:#fff}.pill.n{color:var(--mute)}
+.racebox h3{font:700 22px "Barlow Condensed",sans-serif;margin:0 0 4px}
+.racebox .big{font:700 40px/1 "Barlow Condensed",sans-serif;margin:6px 0}
+.durs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:10px 0}
+.durs button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.lbbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.rstat{display:flex;align-items:baseline;gap:12px}.rstat b{font:700 30px "Barlow Condensed",sans-serif;color:var(--red)}.rstat span{font-weight:600}
+.lbsel{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.lbsel button{min-height:38px;padding:0 12px;font-size:14px}.lbsel button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .mute{color:var(--mute);font-size:14px;text-align:center}
 .stars{color:var(--mid);font-size:22px;letter-spacing:2px;white-space:nowrap}
 .grow.shake{animation:shake .4s}
@@ -179,6 +205,7 @@ button.pri{background:var(--red);color:#fff;border-color:var(--red)}
     <a href="#kelime" id="tab-kelime">Kelime<small>Günün kelimesi</small></a>
     <a href="#seviye" id="tab-seviye">Seviyeler<small>4 · 5 · 6 harf</small></a>
     <a href="#il" id="tab-il">İlbil<small>Günün ili</small></a>
+    <a href="#lobi" id="tab-lobi">Arkadaşlar<small>Lobi · yarış</small></a>
   </nav>
 
   <section class="mode" id="m-kelime">
@@ -194,6 +221,27 @@ button.pri{background:var(--red);color:#fff;border-color:var(--red)}
       <div class="hintbar"><div class="hints2" id="hintSlots" aria-label="İpucu harfleri"></div><button id="hintBtn"></button></div>
       <div class="grid" id="sgrid" aria-label="Seviye tahmin ızgarası"></div>
       <div class="kb" id="skb"></div>
+    </div>
+  </section>
+
+  <section class="mode" id="m-lobi">
+    <div id="lbStart">
+      <div class="lbhero"><h2>Arkadaşlarınla yarış</h2><p>Bir lobi kur, davet linkini arkadaşlarına at. Günlük sonuçlarınızı aynı tabloda görün, istediğiniz an süreli kelime yarışması başlatın.</p></div>
+      <label class="lbl" for="lbNick">Takma adın</label>
+      <input id="lbNick" maxlength="16" placeholder="Örn. Şeyma" autocomplete="nickname">
+      <p class="mute" style="text-align:left;margin:4px 0 12px">Lobide sadece takma adın görünür. Gerçek isim ya da e-posta istemiyoruz.</p>
+      <div class="acts"><button class="pri" id="lbCreate">Yeni lobi kur</button></div>
+      <div class="lbor">ya da</div>
+      <label class="lbl" for="lbJoinCode">Arkadaşının lobi kodu</label>
+      <div class="acts"><input id="lbJoinCode" maxlength="7" placeholder="ABC123" autocapitalize="characters" style="flex:1"><button id="lbJoin">Katıl</button></div>
+      <div id="lbMine"></div>
+    </div>
+    <div id="lbView" hidden></div>
+    <div id="lbRace" hidden>
+      <div class="lbbar"><button id="rBack">← Lobi</button><div class="rstat"><b id="rTime">0:00</b><span id="rScore">0 puan</span></div></div>
+      <p class="mute" id="rInfo" style="margin:0 0 6px"></p>
+      <div class="grid" id="rgrid" style="--n:5" aria-label="Yarışma tahmin ızgarası"></div>
+      <div class="kb" id="rkb"></div>
     </div>
   </section>
 
@@ -268,6 +316,8 @@ button.pri{background:var(--red);color:#fff;border-color:var(--red)}
   <h3>Seviyeler</h3>
   <p>4, 5 ve 6 harfli kelimeler için ayrı ayrı 30'ar seviye var, istediğinden başla. Ne kadar az tahminde bulursan o kadar çok yıldız: 1-2 tahmin ★★★, 3-4 tahmin ★★, 5-6 tahmin ★. Bilemezsen doğru kelime gösterilir ve seviye yeni bir kelimeyle baştan başlar. İlerlemen bu cihazda kaydedilir.</p>
   <p>Takılırsan seviyelerde günde 3 ipucu hakkın var: her ipucu kelimenin bir harfini yerinde açar. İpucu kullandığın seviyede en fazla ★★ alabilirsin.</p>
+  <h3>Arkadaşlar</h3>
+  <p>Lobi kurup arkadaşlarını davet et. Tabloda herkesin bugünkü Kelime ve İlbil sonucunu ve haftalık puanını görürsünüz: 1 tahminde bilmek 6, 6 tahminde bilmek 1 puan. Süreli yarışmada süre bitene kadar herkes aynı kelimeleri çözer, en çok puanı toplayan kazanır.</p>
   <h3>Rozetler</h3>
   <p>Her gün oynayarak, seviyeleri bitirerek ve az tahminde bilerek rozet topla. Rozetlerini Skor penceresinden görebilirsin.</p>
   <h3>İlbil</h3>
@@ -394,7 +444,7 @@ function Wordle(gridId,kbId,onSubmit,onDone){
 }
 document.addEventListener("keydown",e=>{
   if(e.ctrlKey||e.metaKey||e.altKey||document.querySelector(".ov.show"))return;
-  const W=cur==="k"?K:(cur==="s"&&lvNow)?S:null;if(!W)return;
+  const W=cur==="k"?K:(cur==="s"&&lvNow)?S:(cur==="l"&&RC.on)?RR:null;if(!W)return;
   if(e.key==="Enter"||e.key==="Backspace"){e.preventDefault();W.press(e.key);return}
   if(e.key.length===1)W.press(lowTR(e.key));
 });
@@ -402,7 +452,7 @@ document.addEventListener("keydown",e=>{
 /* ================= GÜNLÜK KELİME ================= */
 const kOrder=shuffled(CEVAP.length,1453);
 const K=Wordle("grid","kb",(W,win)=>{if(W.done&&!W.practice)saveStats("k",win);if(W.skey)store.set(W.skey,{g:W.g,done:W.done})},
-  (W,win)=>{if(!W.practice)badgeCheck({win,tries:W.g.length,mode:"k"});if(!win)toast(W.ans.toLocaleUpperCase("tr"));setTimeout(()=>showEnd("k"),win?200:900)});
+  (W,win)=>{if(!W.practice){badgeCheck({win,tries:W.g.length,mode:"k"});lbSyncSoon()}if(!win)toast(W.ans.toLocaleUpperCase("tr"));setTimeout(()=>showEnd("k"),win?200:900)});
 function kStart(practice){
   K.practice=practice;
   if(practice){K.skey=null;K.load(CEVAP[Math.floor(Math.random()*CEVAP.length)])}
@@ -533,7 +583,7 @@ function iSubmit(name){
   if(win||I.g.length>=MAXG){I.done=true;if(!I.practice)saveStats("i",win)}
   $("imsg").textContent=I.done?"":`${MAXG-I.g.length} hakkın kaldı.`;
   if(I.key)store.set(I.key,{g:I.g,done:I.done});
-  if(I.done&&!I.practice)badgeCheck({win,tries:I.g.length,mode:"i"});
+  if(I.done&&!I.practice){badgeCheck({win,tries:I.g.length,mode:"i"});lbSyncSoon()}
   iRender();if(I.done)setTimeout(()=>showEnd("i"),700);
 }
 function iShare(){const win=I.g.includes(I.t.ad);
@@ -553,9 +603,11 @@ $("form").addEventListener("submit",e=>{e.preventDefault();const v=$("inp").valu
 let cur="k",endMode="k";
 const NAME={k:"Kelime",i:"İlbil"};
 function route(){
-  cur=location.hash==="#il"?"i":location.hash==="#seviye"?"s":"k";
+  const hs=location.hash;
+  cur=hs==="#il"?"i":hs==="#seviye"?"s":hs.startsWith("#lobi")?"l":"k";
   store.set("bulbil-tab",cur);
-  [["k","kelime"],["s","seviye"],["i","il"]].forEach(([c,n])=>{$("m-"+n).classList.toggle("on",cur===c);$("tab-"+n).classList.toggle("on",cur===c)});
+  [["k","kelime"],["s","seviye"],["i","il"],["l","lobi"]].forEach(([c,n])=>{$("m-"+n).classList.toggle("on",cur===c);$("tab-"+n).classList.toggle("on",cur===c)});
+  if(cur==="l"){$("sub").textContent=RC.on?"Süreli yarışma · en çok puanı topla":"Arkadaşlarınla lobi ve süreli yarışma";lbEnter(hs.slice(6));return}
   if(cur==="s"){$("sub").textContent=lvNow?`Seviye ${lvNow} · ${S.n} harfli kelimeyi bul`:"4, 5 ve 6 harf için ayrı seviye yolları";return}
   const st=cur==="k"?K:I;
   $("sub").innerHTML=st.practice?`Pratik modu <span class="ptag">Pratik</span>`:`#${dayNo} · ${cur==="k"?"5 harfli kelimeyi 6 tahminde bul":"Gizli ili 6 tahminde bul"}`;
@@ -574,7 +626,7 @@ function showEnd(m){
   $("endOv").classList.add("show");
 }
 function statHtml(m){const s=getStats(m);$("stats").innerHTML=[[s.played,"Oynanan"],[s.played?Math.round(s.wins/s.played*100):0,"Kazanma %"],[s.streak,"Seri"],[s.best,"En iyi seri"]].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join("")}
-$("statBtn").addEventListener("click",()=>{if(cur==="s"){lvMap();return}const st=cur==="k"?K:I;if(st.done){showEnd(cur);return}
+$("statBtn").addEventListener("click",()=>{if(cur==="s"){lvMap();return}if(cur==="l"){showBadges();return}const st=cur==="k"?K:I;if(st.done){showEnd(cur);return}
   endMode=cur;$("endTitle").textContent=NAME[cur]+" skorların";$("endText").textContent="Bugünün bulmacasını bitirince sonucunu buradan paylaşabilirsin.";
   statHtml(cur);$("shareBox").textContent="Henüz sonuç yok.";$("endTdk").innerHTML="";$("copyBtn").hidden=true;$("shareBtn").hidden=true;$("otherBtn").hidden=true;$("practiceBtn").hidden=true;$("endOv").classList.add("show")});
 $("shareBtn").addEventListener("click",()=>shareText($("shareBox").textContent,$("shareBtn")));
@@ -589,15 +641,141 @@ $("closeHelp").addEventListener("click",()=>{$("helpOv").classList.remove("show"
 const tick=()=>{const n=new Date(),t=new Date(n);t.setHours(24,0,0,0);const s=Math.floor((t-n)/1000),p=x=>String(x).padStart(2,"0");$("next").textContent=`Yeni bulmacalar: ${p(Math.floor(s/3600))}:${p(Math.floor(s%3600/60))}:${p(s%60)}`};
 tick();setInterval(tick,1000);
 
-if(!location.hash){const t=store.get("bulbil-tab");if(t==="s"||t==="i")history.replaceState(null,"",t==="s"?"#seviye":"#il")}
-kStart(false);iStart(false);lvMap();
-route();
-if(cur==="s")lvResume();
+
 
 /* ================= YAKINLAŞTIRMAYI KAPAT ================= */
 ["gesturestart","gesturechange","gestureend"].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
 document.addEventListener("touchmove",e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
 {let last=0;document.addEventListener("touchend",e=>{const now=Date.now();if(now-last<350&&!e.target.closest("input,textarea,button,a,select,label"))e.preventDefault();last=now},{passive:false})}
+
+/* ================= ARKADAŞLAR: LOBİ VE YARIŞMA ================= */
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const PID=(()=>{let p=store.get("bulbil-pid");if(!p||!/^[a-z0-9]{12,40}$/.test(p)){let r="";try{r=Array.from(crypto.getRandomValues(new Uint8Array(14)),b=>(b%36).toString(36)).join("")}catch(e){r=Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2)}p=(r+Date.now().toString(36)).slice(0,30);store.set("bulbil-pid",p)}return p})();
+let LB={code:store.get("bulbil-lobi-cur")||"",data:null,off:0,busy:false,dur:180,poll:null};
+const lbList=()=>store.get("bulbil-lobiler")||[];
+const lbAdd=c=>{const l=lbList();if(!l.includes(c)){l.unshift(c);store.set("bulbil-lobiler",l.slice(0,8))}};
+const lbDel=c=>store.set("bulbil-lobiler",lbList().filter(x=>x!==c));
+async function api(action,data){
+  const r=await fetch("/api/lobby",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(Object.assign({action,pid:PID},data||{}))});
+  let j={};try{j=await r.json()}catch(e){}
+  if(!r.ok||!j.ok)throw new Error(j.err||"Bağlantı hatası, internetini kontrol et");
+  return j;
+}
+function dailyPayload(){
+  const o={};
+  const k=store.get("ilbil-k-"+dayNo);if(k&&k.done){const a=CEVAP[kOrder[(dayNo-1)%CEVAP.length]];o.k={w:k.g.includes(a),t:k.g.length}}
+  const i=store.get("ilbil-i-"+dayNo);if(i&&i.done){const a=IL[iOrder[(dayNo-1)%IL.length]].ad;o.i={w:i.g.includes(a),t:i.g.length}}
+  return o;
+}
+function profPayload(){const P=lvAll();let st=0;TRACKS.forEach(n=>Object.values(P[n].s).forEach(v=>st+=v));return{stars:st,streak:dayStreak()}}
+async function lbRefresh(quiet){
+  if(!LB.code||LB.busy)return;LB.busy=true;
+  try{const d=await api("get",{code:LB.code,day:dayNo,daily:dailyPayload(),prof:profPayload()});LB.off=d.now-Date.now();LB.data=d;lbRender()}
+  catch(e){if(!quiet)toast(e.message);if(/yok|üyesi değil/.test(e.message)){lbDel(LB.code);LB.code="";store.set("bulbil-lobi-cur","");LB.data=null;lbShowStart()}}
+  finally{LB.busy=false}
+}
+let lbSyncT;function lbSyncSoon(){if(!lbList().length)return;clearTimeout(lbSyncT);lbSyncT=setTimeout(async()=>{
+  const keep=LB.code;for(const c of lbList()){try{await api("get",{code:c,day:dayNo,daily:dailyPayload(),prof:profPayload()})}catch(e){}}LB.code=keep},800)}
+function lbShowStart(){
+  $("lbStart").hidden=false;$("lbView").hidden=true;$("lbRace").hidden=true;
+  $("lbNick").value=store.get("bulbil-nick")||$("lbNick").value;
+  const l=lbList();$("lbMine").innerHTML=l.length?`<div class="lbor">Lobilerin</div><div class="lbsel">${l.map(c=>`<button data-go="${esc(c)}">${esc(c)}</button>`).join("")}</div>`:"";
+}
+function lbOpen(code){LB.code=code;store.set("bulbil-lobi-cur",code);lbAdd(code);$("lbStart").hidden=true;$("lbRace").hidden=true;$("lbView").hidden=false;
+  if(!LB.data||LB.data.code!==code){$("lbView").innerHTML=`<div class="lbcard"><p class="mute">Lobi yükleniyor…</p></div>`}lbRefresh()}
+function lbEnter(fromHash){
+  const hc=(fromHash||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
+  if(RC.on){$("lbStart").hidden=true;$("lbView").hidden=true;$("lbRace").hidden=false;return}
+  if(hc.length===6&&!lbList().includes(hc)){lbShowStart();$("lbJoinCode").value=hc;if(!$("lbNick").value)setTimeout(()=>$("lbNick").focus(),50);toast("Takma adını yaz ve Katıl'a bas");return}
+  const c=hc.length===6?hc:LB.code;
+  if(c)lbOpen(c);else lbShowStart();
+}
+function nickOrWarn(){const n=$("lbNick").value.trim();if(!n){toast("Önce takma adını yaz");$("lbNick").focus();return""}store.set("bulbil-nick",n);return n}
+$("lbCreate").addEventListener("click",async()=>{const n=nickOrWarn();if(!n)return;try{const d=await api("create",{nick:n});LB.data=d;LB.off=d.now-Date.now();lbOpen(d.code);history.replaceState(null,"","#lobi");toast("Lobi kuruldu! Şimdi arkadaşlarını davet et")}catch(e){toast(e.message)}});
+$("lbJoin").addEventListener("click",async()=>{const n=nickOrWarn();if(!n)return;const c=$("lbJoinCode").value.toUpperCase().replace(/[^A-Z0-9]/g,"");if(c.length!==6){toast("Lobi kodu 6 karakter olmalı");return}
+  try{const d=await api("join",{code:c,nick:n});LB.data=d;LB.off=d.now-Date.now();lbOpen(c);history.replaceState(null,"","#lobi");toast("Lobiye katıldın!")}catch(e){toast(e.message)}});
+$("lbMine").addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b)lbOpen(b.dataset.go)});
+const sNow=()=>Date.now()+LB.off;
+const mmss=ms=>{const t=Math.max(0,Math.ceil(ms/1000));return Math.floor(t/60)+":"+String(t%60).padStart(2,"0")};
+const pill=r=>!r?`<span class="pill n">–</span>`:r.w?`<span class="pill w">${r.t}/6</span>`:`<span class="pill l">X</span>`;
+function racePhase(r){if(!r)return"none";const n=sNow();return n<r.start?"wait":n<r.start+r.dur*1000?"live":"done"}
+function lbRender(){
+  const d=LB.data;if(!d||$("lbView").hidden)return;
+  const l=lbList();
+  const ms=d.members.slice().sort((a,b)=>b.week-a.week||b.stars-a.stars);
+  const r=d.race,ph=racePhase(r);
+  let race="";
+  if(ph==="wait")race=`<h3>Yarışma başlıyor!</h3><div class="big" data-cd>${mmss(r.start-sNow())}</div><p class="mute" style="text-align:left">${esc(r.by)} ${r.dur/60} dakikalık bir yarışma başlattı.</p><div class="acts"><button class="pri" id="rJoin">Yarışa katıl</button></div>`;
+  else if(ph==="live")race=`<h3>Yarışma devam ediyor</h3><div class="big" data-cd>${mmss(r.start+r.dur*1000-sNow())}</div><p class="mute" style="text-align:left">Süre bitene kadar en çok puanı toplayan kazanır.</p><div class="acts"><button class="pri" id="rJoin">${RC.id===r.id?"Yarışa dön":"Yarışa katıl"}</button></div>`;
+  else{race=`<h3>Süreli yarışma</h3><p class="mute" style="text-align:left;margin:0">Herkese aynı 5 harfli kelimeler gelir. Süre bitene kadar en çok puanı toplayan kazanır: 1 tahminde 6 puan, 6 tahminde 1 puan.</p>
+    <div class="durs">${[120,180,300,600].map(x=>`<button data-dur="${x}" class="${LB.dur===x?"on":""}">${x/60} dk</button>`).join("")}</div>
+    <div class="acts"><button class="pri" id="rStart">Yarışmayı başlat</button></div>`;
+    if(ph==="done"){const rr=ms.filter(m=>m.race).sort((a,b)=>b.race.p-a.race.p||b.race.n-a.race.n);
+      race+=`<h3 style="margin-top:14px">Son yarışmanın sonucu</h3>`+(rr.length?`<table class="lbtbl"><thead><tr><th>Oyuncu</th><th>Kelime</th><th>Puan</th></tr></thead><tbody>${rr.map((m,i)=>`<tr class="${m.me?"me":""}"><td class="nm"><span class="rk">${i+1}.</span>${esc(m.nick)}</td><td>${m.race.n}</td><td>${m.race.p}</td></tr>`).join("")}</tbody></table>`:`<p class="mute" style="text-align:left">Kimse puan alamadı.</p>`)}}
+  $("lbView").innerHTML=`
+  ${l.length>1?`<div class="lbsel">${l.map(c=>`<button data-go="${esc(c)}" class="${c===d.code?"on":""}">${esc(c)}</button>`).join("")}<button data-new>+ Yeni</button></div>`:""}
+  <div class="lbtop"><h2>Lobi <span class="lbcode">${esc(d.code)}</span><small>${d.members.length} oyuncu</small></h2>
+    <div class="acts" style="flex:none"><button class="pri" id="lbInvite">Davet et</button></div></div>
+  <div class="lbcard racebox">${race}</div>
+  <div class="lbcard"><h3 style="font:700 22px 'Barlow Condensed',sans-serif;margin:0 0 6px">Bugün ve bu hafta</h3>
+  <table class="lbtbl"><thead><tr><th>Oyuncu</th><th>Kelime</th><th>İlbil</th><th>Hafta</th><th>★</th></tr></thead><tbody>
+  ${ms.map((m,i)=>`<tr class="${m.me?"me":""}"><td class="nm"><span class="rk">${i+1}.</span>${esc(m.nick)}${m.me?" (sen)":""}</td><td>${pill(m.k)}</td><td>${pill(m.i)}</td><td>${m.week}</td><td>${m.stars}</td></tr>`).join("")}
+  </tbody></table>
+  <p class="mute" style="text-align:left;font-size:13px;margin:8px 0 0">Hafta: son 7 günün Kelime ve İlbil puanı (1 tahminde 6, 6 tahminde 1). ★: Seviyelerdeki toplam yıldız.</p></div>
+  <div class="acts"><button id="lbOther">Başka lobiye katıl</button><button id="lbLeave">Lobiden çık</button></div>`;
+}
+$("lbView").addEventListener("click",async e=>{
+  const t=e.target;
+  const go=t.closest("[data-go]");if(go){lbOpen(go.dataset.go);return}
+  if(t.closest("[data-new]")||t.closest("#lbOther")){lbShowStart();return}
+  const du=t.closest("[data-dur]");if(du){LB.dur=+du.dataset.dur;lbRender();return}
+  if(t.closest("#lbInvite")){const link=`https://${SITE}/#lobi-${LB.code}`;const txt=`Bulbil'de benimle kelime yarışına gel! Lobi kodum: ${LB.code}\n${link}`;
+    if(navigator.share){try{await navigator.share({text:txt});return}catch(er){if(er&&er.name==="AbortError")return}}
+    try{await navigator.clipboard.writeText(txt);toast("Davet linki kopyalandı")}catch(er){toast("Lobi kodu: "+LB.code)}return}
+  if(t.closest("#lbLeave")){const b=t.closest("#lbLeave");if(b.dataset.sure!=="1"){b.dataset.sure="1";b.textContent="Emin misin? Tekrar bas";setTimeout(()=>{b.dataset.sure="";b.textContent="Lobiden çık"},3000);return}
+    try{await api("leave",{code:LB.code})}catch(er){}lbDel(LB.code);LB.code="";LB.data=null;store.set("bulbil-lobi-cur","");lbShowStart();toast("Lobiden çıktın");return}
+  if(t.closest("#rStart")){try{const d=await api("raceStart",{code:LB.code,dur:LB.dur});LB.data=d;LB.off=d.now-Date.now();lbRender();raceEnter()}catch(er){toast(er.message)}return}
+  if(t.closest("#rJoin")){raceEnter();return}
+});
+
+// ---- süreli yarışma ----
+const RACEPOOL=[...new Set(CEVAP.concat(LV[5]))].sort();
+const RC=Object.assign({on:false,id:"",idx:0,score:0,solved:0,order:null},store.get("bulbil-race")||{},{on:false});
+const raceSave=()=>store.set("bulbil-race",{id:RC.id,idx:RC.idx,score:RC.score,solved:RC.solved});
+const RR=Wordle("rgrid","rkb",()=>{},(W,win)=>{
+  if(win){RC.score+=7-W.g.length;RC.solved++;toast(`+${7-W.g.length} puan!`)}else toast("Kelime: "+W.ans.toLocaleUpperCase("tr"));
+  RC.idx++;raceSave();raceUpd();
+  api("raceScore",{code:LB.code,raceId:RC.id,score:RC.score,solved:RC.solved}).catch(()=>{});
+  setTimeout(()=>{if(RC.on&&racePhase(LB.data.race)==="live")raceLoad()},win?500:1100);
+});
+function raceLoad(){RR.load(RACEPOOL[RC.order[RC.idx%RC.order.length]])}
+function raceUpd(){$("rScore").textContent=`${RC.score} puan · ${RC.solved} kelime`}
+function raceEnter(){
+  const r=LB.data&&LB.data.race;if(!r)return;
+  if(RC.id!==r.id){RC.id=r.id;RC.idx=0;RC.score=0;RC.solved=0;raceSave()}
+  RC.order=shuffled(RACEPOOL.length,r.seed);RC.on=true;
+  $("lbStart").hidden=true;$("lbView").hidden=true;$("lbRace").hidden=false;
+  raceUpd();raceTick();route();
+}
+function raceExit(){RC.on=false;$("lbRace").hidden=true;$("lbView").hidden=false;route();lbRefresh(true)}
+$("rBack").addEventListener("click",raceExit);
+let rWasLive=false;
+function raceTick(){
+  if(!RC.on||!LB.data)return;const r=LB.data.race,ph=racePhase(r);
+  if(ph==="wait"){$("rTime").textContent=mmss(r.start-sNow());$("rInfo").textContent="Yarışma birazdan başlıyor, hazır ol!";$("rgrid").style.visibility="hidden";$("rkb").style.visibility="hidden";rWasLive=false}
+  else if(ph==="live"){$("rTime").textContent=mmss(r.start+r.dur*1000-sNow());$("rInfo").textContent=`Kelime ${RC.idx+1} · 5 harf`;
+    if(!rWasLive||$("rgrid").style.visibility==="hidden"){$("rgrid").style.visibility="";$("rkb").style.visibility="";raceLoad();rWasLive=true}
+    else $("rInfo").textContent=`Kelime ${RC.idx+1} · 5 harf`}
+  else{rWasLive=false;$("rTime").textContent="0:00";toast(`Süre bitti! ${RC.score} puan topladın`);
+    api("raceScore",{code:LB.code,raceId:RC.id,score:RC.score,solved:RC.solved}).catch(()=>{}).finally(()=>setTimeout(raceExit,1200));RC.on=false;return}
+}
+setInterval(()=>{
+  if(RC.on){raceTick();return}
+  if(cur==="l"&&!$("lbView").hidden){document.querySelectorAll("[data-cd]").forEach(el=>{const r=LB.data&&LB.data.race;if(!r)return;const ph=racePhase(r);el.textContent=mmss(ph==="wait"?r.start-sNow():r.start+r.dur*1000-sNow())});
+    const r=LB.data&&LB.data.race;if(r){const ph=racePhase(r);if(ph!==LB.lastPh){LB.lastPh=ph;lbRender()}}}
+},1000);
+setInterval(()=>{if(document.visibilityState!=="visible"||!LB.code)return;
+  if(cur==="l"&&(!$("lbView").hidden||RC.on))lbRefresh(true)},5000);
 
 /* ================= İLERLEME KODU ================= */
 const TR_KEYS=k=>/^(bulbil-|ilbil-)/.test(k)&&k!=="bulbil-inst-x";
@@ -644,6 +822,11 @@ if("serviceWorker" in navigator&&location.protocol==="https:")window.addEventLis
   }
 }
 if(!store.get("ilbil-seen"))$("helpOv").classList.add("show");
+/* ================= BAŞLAT ================= */
+if(!location.hash){const t=store.get("bulbil-tab");if(t==="s"||t==="i"||t==="l")history.replaceState(null,"",t==="s"?"#seviye":t==="i"?"#il":"#lobi")}
+kStart(false);iStart(false);lvMap();
+route();
+if(cur==="s")lvResume();
 }
 </script>
 </body>
